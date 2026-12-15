@@ -39,7 +39,7 @@ $daftarTampil = array_filter($lamaran, fn($a) => $dalamGrup($a, $grup)); //Lamar
     </div>
   <?php else: foreach ($daftarTampil as $a):
       $urutanStep = ['diajukan' => 0, 'screening' => 1, 'interview' => 2];
-      $idx = $urutanStep[$a['status']] ?? (in_array($a['status'], ['diterima', 'ditolak'], true) ? 3 : -1); //diterima/ditolak = tahap akhir (indeks 3), dibatalkan = -1 (tanpa tahap aktif)
+      $idx = $urutanStep[$a['status']] ?? (in_array($a['status'], ['diterima', 'ditolak'], true) ? 3 : -1); /*diterima/ditolak = tahap akhir (indeks 3), dibatalkan = -1 (tanpa tahap aktif)*/
       $labelStep = ['Diajukan', 'Screening CV', 'Interview', $a['status'] === 'diterima' ? 'Diterima' : ($a['status'] === 'ditolak' ? 'Ditolak' : 'Hasil')];
       $logoUrl = !empty($a['logo']) ? url('unduh.php?tipe=logo&file=' . urlencode($a['logo'])) : null;
   ?>
@@ -69,7 +69,7 @@ $daftarTampil = array_filter($lamaran, fn($a) => $dalamGrup($a, $grup)); //Lamar
         <?php endforeach; endif; ?>
       </div>
 
-      <?php if ($a['status'] === 'interview' && $a['interview_tanggal']): ?> // Detail jadwal interview hanya muncul jika status = interview dan jadwal sudah diisi
+      <?php if ($a['status'] === 'interview' && $a['interview_tanggal']): ?> /* Detail jadwal interview hanya muncul jika status = interview dan jadwal sudah diisi */
         <?php
         $rincianInterview = Interview::rincian([
             'tanggal'       => $a['interview_tanggal'],
