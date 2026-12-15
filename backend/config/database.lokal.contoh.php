@@ -4,5 +4,5 @@
 return [
     'nama' => 'karirku_polinema',
     'user' => 'postgres',
-    'pass' => 'Ringga27',
+    'pass' => '',
 ];
