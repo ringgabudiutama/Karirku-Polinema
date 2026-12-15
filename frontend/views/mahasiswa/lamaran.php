@@ -52,12 +52,12 @@ $daftarTampil = array_filter($lamaran, fn($a) => $dalamGrup($a, $grup)); //Lamar
         <?= hpBarTahap($tahapHp) ?>
         <span class="m-lbl"><span><?= e($ketHp) ?></span><span style="font-weight:500">Dilamar <?= e(tanggalIndo($a['tanggal_lamar'])) ?></span></span>
       </a>
-      <div class="app-card-head"> //kartu lamaran, bagian atas (logo, posisi, perusahaan, status)
+      <div class="app-card-head"> 
         <?php if ($logoUrl): ?><img class="avatar" src="<?= e($logoUrl) ?>" alt=""><?php else: ?><span class="avatar avatar-inisial"><?= e(inisial($a['nama_perusahaan'])) ?></span><?php endif; ?>
         <div class="grow"><a href="<?= url('lowongan/detail/' . $a['lowongan_id']) ?>"><b><?= e($a['posisi']) ?></b></a><div class="muted fs-90"><?= e($a['nama_perusahaan']) ?>, dilamar <?= tanggalIndo($a['tanggal_lamar']) ?>, dengan <?= $a['jenis_cv'] === 'unggah' ? 'CV unggahan' : 'CV otomatis' ?></div></div>
         <?= badgeHtml(labelStatusLamaran($a['status'])) ?>
       </div>
-      <div class="timeline"> //timeline progess
+      <div class="timeline"> 
         <?php if ($a['status'] === 'dibatalkan'): ?>
           <div class="tl">Diajukan</div><div class="tl">Screening CV</div><div class="tl">Interview</div><div class="tl">Hasil</div>
         <?php else: foreach ($labelStep as $i => $lbl):
