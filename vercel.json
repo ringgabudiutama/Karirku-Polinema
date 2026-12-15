@@ -10,5 +10,5 @@
   "routes": [
     { "src": "/(.*)", "dest": "/api/index.php" }
   ],
-  "regions": ["sin1"]
+  "regions": ["iad1"]
 }
