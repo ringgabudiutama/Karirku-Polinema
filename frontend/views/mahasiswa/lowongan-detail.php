@@ -86,11 +86,9 @@ $sisaKuota = max(0, (int) $lowongan['kuota'] - (int) $lowongan['terisi']);
 <section class="view active hanya-laptop">
   <div class="kepala-halaman">
     <div class="crumb"><a href="<?= url('lowongan/daftar') ?>">Lowongan</a> <span>/</span> <span><?= e($lowongan['posisi']) ?></span></div>
-<<<<<<< HEAD
-    <?= tombolKembali('lowongan/daftar') ?> /* Tombol kembali desktop */
-=======
+
     <?= tombolKembali('lowongan/daftar') ?> <?php /* Tombol kembali desktop */ ?>
->>>>>>> b630b2f204d3183f5f8fd726b62934517fa7cafd
+
   </div>
 
   <div class="detail">
