@@ -18,7 +18,7 @@ $grupOpsi = [
     'ditolak'    => 'Ditolak',
     'dibatalkan' => 'Dibatalkan',
 ];
-$daftarTampil = array_filter($lamaran, fn($a) => $dalamGrup($a, $grup));
+$daftarTampil = array_filter($lamaran, fn($a) => $dalamGrup($a, $grup)); //Lamaran yang akan ditampilkan setelah difilter sesuai tab aktif.
 ?>
 <section class="view active">
   <?= kepalaKembali('mahasiswa/dashboard', [['Dashboard', 'mahasiswa/dashboard'], ['Lamaran saya']]) ?>
