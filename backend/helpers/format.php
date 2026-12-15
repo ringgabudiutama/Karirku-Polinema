@@ -31,7 +31,7 @@ function sisaHari(string $tanggal): int
 function labelStatusAkun(string $status): array
 {
     $peta = [
-        'menunggu'  => 'Menunggu Verifikasi',
+        'menunggu'  => 'Menunggu Verifikasi',  // New account waiting for admin validation
         'perbaikan' => 'Perlu Perbaikan',
         'ditolak'   => 'Ditolak',
         'aktif'     => 'Aktif',

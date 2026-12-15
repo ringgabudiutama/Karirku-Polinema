@@ -4,11 +4,11 @@ $page_title = 'Lamaran Saya';
 $active_menu = 'lamaran';
 require __DIR__ . '/../layouts/app-header.php';
 
-$grup = trim($_GET['status'] ?? 'semua');
+$grup = trim($_GET['status'] ?? 'semua'); /* default tampilkan semua lamaran */
 
 $dalamGrup = function (array $a, string $g): bool {
     if ($g === 'semua') return true;
-    if ($g === 'proses') return in_array($a['status'], ['diajukan', 'screening', 'interview'], true);
+    if ($g === 'proses') return in_array($a['status'], ['diajukan', 'screening', 'interview'], true); /*group "proses" mencakup 3 status*/
     return $a['status'] === $g;
 };
 $grupOpsi = [
@@ -18,7 +18,7 @@ $grupOpsi = [
     'ditolak'    => 'Ditolak',
     'dibatalkan' => 'Dibatalkan',
 ];
-$daftarTampil = array_filter($lamaran, fn($a) => $dalamGrup($a, $grup));
+$daftarTampil = array_filter($lamaran, fn($a) => $dalamGrup($a, $grup)); /* Lamaran yang akan ditampilkan setelah difilter sesuai tab aktif. */
 ?>
 <section class="view active">
   <?= kepalaKembali('mahasiswa/dashboard', [['Dashboard', 'mahasiswa/dashboard'], ['Lamaran saya']]) ?>
@@ -39,7 +39,7 @@ $daftarTampil = array_filter($lamaran, fn($a) => $dalamGrup($a, $grup));
     </div>
   <?php else: foreach ($daftarTampil as $a):
       $urutanStep = ['diajukan' => 0, 'screening' => 1, 'interview' => 2];
-      $idx = $urutanStep[$a['status']] ?? (in_array($a['status'], ['diterima', 'ditolak'], true) ? 3 : -1);
+      $idx = $urutanStep[$a['status']] ?? (in_array($a['status'], ['diterima', 'ditolak'], true) ? 3 : -1); /*diterima/ditolak = tahap akhir (indeks 3), dibatalkan = -1 (tanpa tahap aktif)*/
       $labelStep = ['Diajukan', 'Screening CV', 'Interview', $a['status'] === 'diterima' ? 'Diterima' : ($a['status'] === 'ditolak' ? 'Ditolak' : 'Hasil')];
       $logoUrl = !empty($a['logo']) ? url('unduh.php?tipe=logo&file=' . urlencode($a['logo'])) : null;
   ?>
@@ -52,12 +52,12 @@ $daftarTampil = array_filter($lamaran, fn($a) => $dalamGrup($a, $grup));
         <?= hpBarTahap($tahapHp) ?>
         <span class="m-lbl"><span><?= e($ketHp) ?></span><span style="font-weight:500">Dilamar <?= e(tanggalIndo($a['tanggal_lamar'])) ?></span></span>
       </a>
-      <div class="app-card-head">
+      <div class="app-card-head"> 
         <?php if ($logoUrl): ?><img class="avatar" src="<?= e($logoUrl) ?>" alt=""><?php else: ?><span class="avatar avatar-inisial"><?= e(inisial($a['nama_perusahaan'])) ?></span><?php endif; ?>
         <div class="grow"><a href="<?= url('lowongan/detail/' . $a['lowongan_id']) ?>"><b><?= e($a['posisi']) ?></b></a><div class="muted fs-90"><?= e($a['nama_perusahaan']) ?>, dilamar <?= tanggalIndo($a['tanggal_lamar']) ?>, dengan <?= $a['jenis_cv'] === 'unggah' ? 'CV unggahan' : 'CV otomatis' ?></div></div>
         <?= badgeHtml(labelStatusLamaran($a['status'])) ?>
       </div>
-      <div class="timeline">
+      <div class="timeline"> 
         <?php if ($a['status'] === 'dibatalkan'): ?>
           <div class="tl">Diajukan</div><div class="tl">Screening CV</div><div class="tl">Interview</div><div class="tl">Hasil</div>
         <?php else: foreach ($labelStep as $i => $lbl):
@@ -69,7 +69,7 @@ $daftarTampil = array_filter($lamaran, fn($a) => $dalamGrup($a, $grup));
         <?php endforeach; endif; ?>
       </div>
 
-      <?php if ($a['status'] === 'interview' && $a['interview_tanggal']): ?>
+      <?php if ($a['status'] === 'interview' && $a['interview_tanggal']): ?> <?php /* Detail jadwal interview hanya muncul jika status = interview dan jadwal sudah diisi */ ?>
         <?php
         $rincianInterview = Interview::rincian([
             'tanggal'       => $a['interview_tanggal'],

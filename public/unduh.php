@@ -1,6 +1,25 @@
 <?php
 // ===== PINTU MASUK · Unduh berkas unggahan (dengan cek hak akses) ====
 
+// Jalur cepat: logo & pamflet bawaan (storage/demo-uploads) dikirim langsung tanpa sesi & database.
+// Beranda memuat +-30 logo sekaligus; tanpa ini tiap logo membuka koneksi database sendiri
+// dan database Neon gratis bisa kehabisan memori (out of memory / Kode DB-08).
+$tipeCepat = $_GET['tipe'] ?? '';
+$fileCepat = basename((string) ($_GET['file'] ?? ''));
+if (in_array($tipeCepat, ['logo', 'pamflet'], true) && $fileCepat !== '' && $fileCepat[0] !== '.') {
+    $pathCepat = __DIR__ . '/../storage/demo-uploads/' . $tipeCepat . '/' . $fileCepat;
+    $mimeCepat = ['png' => 'image/png', 'jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg', 'webp' => 'image/webp', 'pdf' => 'application/pdf'][strtolower(pathinfo($fileCepat, PATHINFO_EXTENSION))] ?? null;
+    if ($mimeCepat !== null && is_file($pathCepat)) {
+        header('Content-Type: ' . $mimeCepat);
+        header('Content-Length: ' . filesize($pathCepat));
+        header('X-Content-Type-Options: nosniff');
+        header('Content-Disposition: inline; filename="' . $fileCepat . '"');
+        header('Cache-Control: public, max-age=86400, s-maxage=604800');
+        readfile($pathCepat);
+        exit;
+    }
+}
+
 require __DIR__ . '/../backend/core/bootstrap.php';
 
 function galatBerkas(int $kode, string $judul, string $pesan, string $saran = ''): void
@@ -111,6 +130,15 @@ header('Content-Type: ' . $mime);
 header('Content-Length: ' . filesize($path));
 header('X-Content-Type-Options: nosniff');
 header('Content-Disposition: inline; filename="' . $file . '"');
+if (in_array($tipe, $tipePublik, true)) {
+    // Logo & pamflet memang publik: simpan di browser & CDN Vercel, jangan diambil ulang tiap buka halaman.
+    header_remove('Set-Cookie');
+    header_remove('Pragma');
+    header_remove('Expires');
+    header('Cache-Control: public, max-age=86400, s-maxage=604800');
+} else {
+    header('Cache-Control: private, no-store');
+}
 readfile($path);
 exit;
 
