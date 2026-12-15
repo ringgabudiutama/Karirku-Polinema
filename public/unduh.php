@@ -111,6 +111,15 @@ header('Content-Type: ' . $mime);
 header('Content-Length: ' . filesize($path));
 header('X-Content-Type-Options: nosniff');
 header('Content-Disposition: inline; filename="' . $file . '"');
+if (in_array($tipe, $tipePublik, true)) {
+    // Logo & pamflet memang publik: simpan di browser & CDN Vercel, jangan diambil ulang tiap buka halaman.
+    header_remove('Set-Cookie');
+    header_remove('Pragma');
+    header_remove('Expires');
+    header('Cache-Control: public, max-age=86400, s-maxage=604800');
+} else {
+    header('Cache-Control: private, no-store');
+}
 readfile($path);
 exit;
 
