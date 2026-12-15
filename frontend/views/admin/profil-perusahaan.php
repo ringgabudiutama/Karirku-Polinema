@@ -3,9 +3,9 @@
 $page_title  = 'Profil ' . $prsh['nama_perusahaan'];
 $active_menu = 'pengguna';
 require __DIR__ . '/../layouts/app-header.php';
-$logoUrl = !empty($prsh['logo']) ? url('unduh.php?tipe=logo&file=' . urlencode($prsh['logo'])) : null;
-$labelDokumen = ['nib' => 'NIB', 'npwp' => 'NPWP perusahaan', 'akta' => 'Akta pendirian', 'domisili' => 'Surat keterangan domisili', 'logo' => 'Logo perusahaan'];
-$labelKeputusanAkun = ['disetujui' => 'Disetujui', 'perbaikan' => 'Diminta perbaikan', 'ditolak' => 'Ditolak', 'nonaktif' => 'Dinonaktifkan', 'aktif' => 'Diaktifkan kembali'];
+$logoUrl = !empty($prsh['logo']) ? url('unduh.php?tipe=logo&file=' . urlencode($prsh['logo'])) : null; // URL untuk logo perusahaan
+$labelDokumen = ['nib' => 'NIB', 'npwp' => 'NPWP perusahaan', 'akta' => 'Akta pendirian', 'domisili' => 'Surat keterangan domisili', 'logo' => 'Logo perusahaan']; // Label untuk dokumen legalitas perusahaan
+$labelKeputusanAkun = ['disetujui' => 'Disetujui', 'perbaikan' => 'Diminta perbaikan', 'ditolak' => 'Ditolak', 'nonaktif' => 'Dinonaktifkan', 'aktif' => 'Diaktifkan kembali']; // Label untuk keputusan admin terkait status akun perusahaan
 ?>
 <section class="view active">
   <div class="kepala-halaman">
@@ -19,7 +19,7 @@ $labelKeputusanAkun = ['disetujui' => 'Disetujui', 'perbaikan' => 'Diminta perba
     </div>
     <div class="d-flex flex-wrap gap-10">
       <?= badgeHtml(labelStatusAkun($prsh['status_akun'])) ?>
-      <?php if ($prsh['status_akun'] === 'aktif'): ?><button class="btn btn-sm btn-outline btn-outline-bad" type="button" data-open="mSuspend<?= (int) $prsh['pengguna_id'] ?>">Nonaktifkan</button>
+      <?php if ($prsh['status_akun'] === 'aktif'): ?><button class="btn btn-sm btn-outline btn-outline-bad" type="button" data-open="mSuspend<?= (int) $prsh['pengguna_id'] ?>">Nonaktifkan</button> // Tampilkan tombol "Nonaktifkan" bila akun perusahaan berstatus aktif. Admin bisa menonaktifkan akun perusahaan sementara.
       <?php elseif ($prsh['status_akun'] === 'nonaktif'): ?><form class="d-inline" method="post" action="<?= url('admin/aktifkan-pengguna/' . $prsh['pengguna_id']) ?>" data-konfirmasi="Aktifkan kembali akun ini?"><?= csrfField() ?><input type="hidden" name="kembali" value="<?= e(Auth::pathSaatIni()) ?>"><button class="btn btn-sm btn-outline" type="submit">Aktifkan</button></form><?php endif; ?>
       <button class="btn btn-sm btn-outline" type="button" data-open="mReset<?= (int) $prsh['pengguna_id'] ?>"><span data-ic="lock"></span>Reset kata sandi</button>
     </div>
@@ -50,7 +50,7 @@ $labelKeputusanAkun = ['disetujui' => 'Disetujui', 'perbaikan' => 'Diminta perba
       </div>
     </div>
     <div>
-      <div class="panel"><h3>Dokumen legalitas</h3>
+      <div class="panel"><h3>Dokumen legalitas</h3> // Tampilkan dokumen legalitas perusahaan yang diunggah saat mendaftar. Admin bisa mengunduh dokumen ini untuk verifikasi.
         <?php if (!$dokumen): ?><p class="muted">Belum ada dokumen.</p><?php endif; ?>
         <?php foreach ($dokumen as $d): ?>
           <div class="list-item"><span class="list-ic" data-ic="file"></span><div class="grow"><b><?= e($labelDokumen[$d['tipe']] ?? strtoupper($d['tipe'])) ?></b><div class="muted fs-85"><?= tanggalIndo($d['diunggah_pada']) ?></div></div>
@@ -64,5 +64,5 @@ $labelKeputusanAkun = ['disetujui' => 'Disetujui', 'perbaikan' => 'Diminta perba
     </div>
   </div>
 </section>
-<?php $u = $prsh; $kembali = Auth::pathSaatIni(); require __DIR__ . '/_modal-akun.php'; ?>
+<?php $u = $prsh; $kembali = Auth::pathSaatIni(); require __DIR__ . '/_modal-akun.php'; ?> // Sertakan modal untuk menonaktifkan akun perusahaan dan mereset kata sandi. Variabel $u berisi data perusahaan, $kembali berisi URL halaman ini.
 <?php require __DIR__ . '/../layouts/app-footer.php'; ?>
