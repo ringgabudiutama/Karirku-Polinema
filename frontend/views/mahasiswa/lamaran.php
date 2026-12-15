@@ -4,11 +4,11 @@ $page_title = 'Lamaran Saya';
 $active_menu = 'lamaran';
 require __DIR__ . '/../layouts/app-header.php';
 
-$grup = trim($_GET['status'] ?? 'semua'); //default tampilkan semua lamaran
+$grup = trim($_GET['status'] ?? 'semua'); /* default tampilkan semua lamaran */
 
 $dalamGrup = function (array $a, string $g): bool {
     if ($g === 'semua') return true;
-    if ($g === 'proses') return in_array($a['status'], ['diajukan', 'screening', 'interview'], true); //group "proses" mencakup 3 status
+    if ($g === 'proses') return in_array($a['status'], ['diajukan', 'screening', 'interview'], true); /*group "proses" mencakup 3 status*/
     return $a['status'] === $g;
 };
 $grupOpsi = [
@@ -18,7 +18,7 @@ $grupOpsi = [
     'ditolak'    => 'Ditolak',
     'dibatalkan' => 'Dibatalkan',
 ];
-$daftarTampil = array_filter($lamaran, fn($a) => $dalamGrup($a, $grup)); //Lamaran yang akan ditampilkan setelah difilter sesuai tab aktif.
+$daftarTampil = array_filter($lamaran, fn($a) => $dalamGrup($a, $grup)); /* Lamaran yang akan ditampilkan setelah difilter sesuai tab aktif. */
 ?>
 <section class="view active">
   <?= kepalaKembali('mahasiswa/dashboard', [['Dashboard', 'mahasiswa/dashboard'], ['Lamaran saya']]) ?>
