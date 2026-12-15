@@ -1,5 +1,5 @@
 <?php
-// ===== BACKEND · CONTROLLER · Akun (ganti sandi wajib, revisi L) =====
+//  BACKEND · CONTROLLER · Akun (ganti sandi wajib, revisi L) 
 // Setelah Admin mengatur KATA SANDI SEMENTARA, pengguna diarahkan ke sini
 // setiap kali membuka halaman apa pun sampai sandinya diganti sendiri.
 

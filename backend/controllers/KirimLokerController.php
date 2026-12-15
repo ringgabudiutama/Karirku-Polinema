@@ -3,7 +3,7 @@
 
 class KirimLokerController extends Controller
 {
-    // --- Template pesan WA -------------------------------------------
+    //  Template pesan WA 
     public const TEMPLATE_WA_DEFAULT = "Info Loker KarirKu Polinema\n"
         . "Posisi: {posisi}\n"
         . "Perusahaan: {perusahaan}\n"
@@ -12,7 +12,7 @@ class KirimLokerController extends Controller
         . "Lihat pamflet dan detail: {tautan}\n"
         . "Untuk melamar, masuk ke KarirKu dengan akun mahasiswa atau alumni.";
 
-    // --- Halaman kirim loker -----------------------------------------
+    //  Halaman kirim loker 
     // [URL] GET /kirim-loker/index  →  tampil: frontend/views/admin/kirim-loker.php · peran: admin
     public function index()
     {
@@ -54,7 +54,7 @@ class KirimLokerController extends Controller
         ]);
     }
 
-    // --- Kirim ke admin jurusan --------------------------------------
+    //  Kirim ke admin jurusan 
     // [URL] GET /kirim-loker/kirim/{lowonganId}/{jurusanId}  →  simpan lalu kembali ke /kirim-loker?lowongan_id= · peran: admin
     public function kirim(int $lowonganId, int $jurusanId)
     {
@@ -92,7 +92,7 @@ class KirimLokerController extends Controller
         exit;
     }
 
-    // --- Kontak admin jurusan ----------------------------------------
+    //  Kontak admin jurusan 
     // [URL] POST /kirim-loker/simpan-kontak  →  simpan lalu kembali ke /admin/pengaturan · peran: admin
     public function simpanKontak()
     {

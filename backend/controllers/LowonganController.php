@@ -1,5 +1,5 @@
 <?php
-// ===== BACKEND · CONTROLLER · Lowongan ===============================
+//  BACKEND · CONTROLLER · Lowongan 
 
 class LowonganController extends Controller
 {
@@ -7,7 +7,7 @@ class LowonganController extends Controller
     private const SISTEM_KERJA = ['wfo', 'hybrid', 'wfh'];
     private const TIPE_PAMFLET = ['jpg', 'jpeg', 'png', 'pdf'];
 
-    // --- Mahasiswa: cari, detail, simpan -----------------------------
+    //  Mahasiswa: cari, detail, simpan 
     // [URL] GET /lowongan/daftar  →  tampil: frontend/views/mahasiswa/lowongan.php · peran: mahasiswa
     public function daftar()
     {
@@ -101,7 +101,7 @@ class LowonganController extends Controller
         $this->redirect(jalurInternalAman($this->input('kembali'), 'lowongan/detail/' . $id));
     }
 
-    // --- Perusahaan: pasang & kelola lowongan ------------------------
+    //  Perusahaan: pasang & kelola lowongan 
     private function lowonganMilikSaya(int $id): array
     {
         $prsh = (new Perusahaan())->cariByPenggunaId(Auth::penggunaSaatIni()['id']);
@@ -212,7 +212,7 @@ class LowonganController extends Controller
         ];
         $jurusanSasaran = array_filter(array_map('intval', (array) ($_POST['jurusan_id'] ?? [])));
 
-        // --- Validasi server (sama dengan pengecekan di browser) ---
+        //  Validasi server (sama dengan pengecekan di browser) 
         $galat = [];
         if (!validasiWajibIsi($data['posisi']) || mb_strlen($data['posisi']) > 255) $galat[] = 'Posisi wajib diisi (maksimal 255 karakter).';
         if (!(new Bidang())->cari($data['bidang_id'])) $galat[] = 'Pilih bidang pekerjaan.';
@@ -337,7 +337,7 @@ class LowonganController extends Controller
         $this->redirect('perusahaan/lowongan');
     }
 
-    // --- Publik: info loker (tanpa login) ----------------------------
+    //  Publik: info loker (tanpa login) -
     // [URL] GET /info-loker/{kode}  →  tampil: frontend/views/publik/info-loker.php
     public function pratinjau(string $kode)
     {

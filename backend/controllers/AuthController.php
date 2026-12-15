@@ -1,9 +1,9 @@
 <?php
-// ===== BACKEND · CONTROLLER · Auth (masuk, daftar, sandi) ============
+// BACKEND · CONTROLLER · Auth (masuk, daftar, sandi) 
 
 class AuthController extends Controller
 {
-    // --- Masuk (login) -----------------------------------------------
+    //  Masuk (login) 
     // [URL] GET /masuk  →  tampil: frontend/views/publik/masuk.php
     public function formMasuk()
     {
@@ -93,7 +93,7 @@ class AuthController extends Controller
         $this->redirect($tujuan);
     }
 
-    // --- Daftar (registrasi) -----------------------------------------
+    //  Daftar (registrasi) 
     // [URL] GET /daftar  →  tampil: frontend/views/publik/daftar.php
     public function formDaftar()
     {
@@ -351,7 +351,7 @@ class AuthController extends Controller
         }
     }
 
-    // --- Status akun & perbaikan berkas ------------------------------
+    //  Status akun & perbaikan berkas 
     // [URL] GET /status-akun  →  tampil: frontend/views/publik/status-akun.php
     public function statusAkun()
     {
@@ -418,7 +418,7 @@ class AuthController extends Controller
         $this->redirect('status-akun');
     }
 
-    // --- Lupa & reset kata sandi -------------------------------------
+    //  Lupa & reset kata sandi -
     // [URL] GET /auth/lupa-sandi  →  tampil: frontend/views/publik/lupa-sandi.php
     public function lupaSandi()
     {
@@ -528,7 +528,7 @@ class AuthController extends Controller
         $this->redirect('masuk');
     }
 
-    // --- Keluar (logout) ---------------------------------------------
+    //  Keluar (logout) 
     // [URL] GET /keluar  →  tampil: frontend/views/publik/keluar.php
     /** Revisi J: keluar wajib lewat POST + token CSRF (tautan GET bisa dipicu situs lain). */
     public function keluar()
