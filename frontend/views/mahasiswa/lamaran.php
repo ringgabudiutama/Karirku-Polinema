@@ -69,7 +69,7 @@ $daftarTampil = array_filter($lamaran, fn($a) => $dalamGrup($a, $grup)); /* Lama
         <?php endforeach; endif; ?>
       </div>
 
-      <?php if ($a['status'] === 'interview' && $a['interview_tanggal']): ?> /* Detail jadwal interview hanya muncul jika status = interview dan jadwal sudah diisi */
+      <?php if ($a['status'] === 'interview' && $a['interview_tanggal']): ?> <?php /* Detail jadwal interview hanya muncul jika status = interview dan jadwal sudah diisi */ ?>
         <?php
         $rincianInterview = Interview::rincian([
             'tanggal'       => $a['interview_tanggal'],
