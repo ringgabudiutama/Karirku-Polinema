@@ -15,6 +15,8 @@ class AuthController extends Controller
         unset($_SESSION['_masuk_email']);
     }
 
+
+    
     // [URL] POST /auth/proses-masuk  →  simpan lalu kembali ke /masuk
     public function prosesMasuk()
     {

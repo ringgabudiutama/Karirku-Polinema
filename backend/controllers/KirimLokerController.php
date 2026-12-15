@@ -122,6 +122,8 @@ class KirimLokerController extends Controller
             $model->simpanKontak($jurusanId, $nama, $nomor !== '' ? WhatsappService::rapikanNomor($nomor) : '', $adminId);
         }
 
+        
+
         if ($adaFormatSalah) {
             $this->flash('bad', 'Kontak tersimpan, tapi ada baris dengan format nomor WhatsApp yang tidak valid dan dilewati.');
         } else {

@@ -15,6 +15,8 @@ class AkunController extends Controller
         $this->view('publik/ganti-sandi-wajib');
     }
 
+    
+
     // [URL] POST /akun/simpan-sandi-wajib  →  simpan lalu kembali ke /akun/ganti-sandi-wajib
     public function simpanSandiWajib()
     {
