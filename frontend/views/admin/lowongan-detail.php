@@ -7,12 +7,12 @@ require __DIR__ . '/../layouts/app-header.php';
 $jenisLabel = ['full_time' => 'Penuh waktu', 'part_time' => 'Paruh waktu', 'kontrak' => 'Kontrak', 'magang' => 'Magang', 'freelance' => 'Freelance'];
 $sistemLabel = ['wfo' => 'Di kantor (WFO)', 'hybrid' => 'Hybrid', 'wfh' => 'Jarak jauh (WFH)'];
 $induk = $active_menu === 'monitoring' ? 'admin/monitoring-lowongan' : 'admin/persetujuan-lowongan?status=' . ($lowongan['status'] === 'menunggu' ? 'menunggu' : $lowongan['status']);
-$lewat = strtotime($lowongan['batas_lamaran']) < strtotime('today'); // true bila batas lamaran sudah lewat hari ini (tanggal sekarang)
+$lewat = strtotime($lowongan['batas_lamaran']) < strtotime('today'); /* true bila batas lamaran sudah lewat hari ini (tanggal sekarang) */
 ?>
 <section class="view active">
   <div class="kepala-halaman">
     <div class="crumb"><a href="<?= url($induk) ?>"><?= $active_menu === 'monitoring' ? 'Monitoring Lowongan' : 'Persetujuan Lowongan' ?></a> <span>/</span> <span><?= e($lowongan['posisi']) ?></span></div>
-    <?= tombolKembali($induk) ?> // Tujuan tombol "Kembali" mengikuti menu asal halaman ini dibuka.
+    <?= tombolKembali($induk) ?> /* Tujuan tombol "Kembali" mengikuti menu asal halaman ini dibuka. */
   </div>
 
   <div class="grid g-side items-start">
@@ -23,7 +23,7 @@ $lewat = strtotime($lowongan['batas_lamaran']) < strtotime('today'); // true bil
             <p class="muted m-0 mt-2"><a href="<?= url('admin/profil-perusahaan/' . $lowongan['perusahaan_id']) ?>"><?= e($lowongan['nama_perusahaan']) ?></a> &middot; <?= e($lowongan['nama_bidang']) ?></p></div>
           <?= badgeHtml(labelStatusLowongan($lowongan['status'])) ?>
         </div>
-        <?php if ($lowongan['status_akun_perusahaan'] !== 'aktif'): ?> // Tampilkan peringatan bila akun perusahaan tidak aktif, walaupun lowongan disetujui.
+        <?php if ($lowongan['status_akun_perusahaan'] !== 'aktif'): ?> /* Tampilkan peringatan bila akun perusahaan tidak aktif, walaupun lowongan disetujui. */
           <div class="alert alert-warn mt-12"><span data-ic="alert"></span><span>Akun perusahaan ini berstatus <b><?= e(labelStatusAkun($lowongan['status_akun_perusahaan'])[0]) ?></b>, jadi lowongannya tidak tampil untuk pelamar walaupun disetujui.</span></div>
         <?php endif; ?>
         <dl class="dl mt-12">
@@ -46,8 +46,8 @@ $lewat = strtotime($lowongan['batas_lamaran']) < strtotime('today'); // true bil
     <div class="sticky">
       <div class="panel">
         <h3>Keputusan</h3>
-        <?php if ($lowongan['status'] === 'menunggu'): ?> // Tampilkan formulir keputusan admin bila lowongan berstatus menunggu persetujuan.
-          <form method="post" action="<?= url('admin/putuskan-lowongan/' . $lowongan['id']) ?>" data-jaga> // Formulir keputusan admin untuk lowongan yang berstatus menunggu persetujuan. Data dikirim ke Admin::putuskanLowongan().
+        <?php if ($lowongan['status'] === 'menunggu'): ?> /* Tampilkan formulir keputusan admin bila lowongan berstatus menunggu persetujuan. */
+          <form method="post" action="<?= url('admin/putuskan-lowongan/' . $lowongan['id']) ?>" data-jaga> /* Formulir keputusan admin untuk lowongan yang berstatus menunggu persetujuan. Data dikirim ke Admin::putuskanLowongan(). */
             <?= csrfField() ?>
             <?php if ($lewat): ?><div class="alert alert-warn"><span data-ic="info"></span><span>Batas lamaran sudah lewat. Bila disetujui, lowongan langsung berstatus Ditutup; perusahaan bisa memperpanjangnya.</span></div><?php endif; ?>
             <div class="field"><label for="alasanLowongan">Alasan / catatan <span class="muted">(wajib untuk Minta Revisi dan Tolak, min. 10 karakter)</span></label>
@@ -55,8 +55,8 @@ $lewat = strtotime($lowongan['batas_lamaran']) < strtotime('today'); // true bil
               <textarea class="input" id="alasanLowongan" name="alasan" rows="4" maxlength="500" placeholder="Jelaskan bagian yang perlu diperbaiki atau alasan penolakan"><?= e((string) old('alasan', '')) ?></textarea></div>
             <div class="d-grid gap-8">
               <button class="btn btn-ok" type="submit" name="keputusan" value="disetujui" data-proses="Menyimpan..." data-konfirmasi="Setujui dan tayangkan lowongan ini?">Setujui &amp; tayangkan</button>
-              <button class="btn btn-warn" type="submit" name="keputusan" value="revisi" data-wajib-alasan="alasanLowongan" data-proses="Menyimpan...">Minta revisi</button> //Tombol "Minta revisi" menolak sementara, perusahaan bisa memperbaiki dan mengajukan ulang.
-              <button class="btn btn-outline btn-outline-bad" type="submit" name="keputusan" value="ditolak" data-wajib-alasan="alasanLowongan" data-proses="Menyimpan..." data-konfirmasi="Tolak lowongan ini secara final? Perusahaan tidak bisa mengajukan ulang lowongan ini.">Tolak final</button> // Tombol "Tolak final" menolak lowongan secara permanen, perusahaan tidak bisa mengajukan ulang lowongan ini
+              <button class="btn btn-warn" type="submit" name="keputusan" value="revisi" data-wajib-alasan="alasanLowongan" data-proses="Menyimpan...">Minta revisi</button> /*Tombol "Minta revisi" menolak sementara, perusahaan bisa memperbaiki dan mengajukan ulang.*/
+              <button class="btn btn-outline btn-outline-bad" type="submit" name="keputusan" value="ditolak" data-wajib-alasan="alasanLowongan" data-proses="Menyimpan..." data-konfirmasi="Tolak lowongan ini secara final? Perusahaan tidak bisa mengajukan ulang lowongan ini.">Tolak final</button> /* Tombol "Tolak final" menolak lowongan secara permanen, perusahaan tidak bisa mengajukan ulang lowongan ini */
             </div>
             <p class="hint mt-8"><b>Minta revisi</b>: perusahaan memperbaiki lalu mengajukan ulang. <b>Tolak final</b>: lowongan tidak bisa diajukan ulang.</p>
           </form>
@@ -65,7 +65,7 @@ $lewat = strtotime($lowongan['batas_lamaran']) < strtotime('today'); // true bil
             <?= $lowongan['status'] === 'revisi' ? 'Menunggu perusahaan memperbaiki dan mengajukan ulang.' : '' ?>
             <?= in_array($lowongan['status'], Lowongan::STATUS_TAYANG, true) ? 'Untuk menonaktifkan, gunakan tombol di bawah atau menu Monitoring Lowongan.' : '' ?></span></div>
           <?php if ($lowongan['catatan_admin']): ?><p class="fs-90"><b>Catatan Admin:</b> <?= nl2br(e($lowongan['catatan_admin'])) ?></p><?php endif; ?>
-          <?php if (in_array($lowongan['status'], Lowongan::STATUS_TAYANG, true)): ?> // Tampilkan tombol "Nonaktifkan lowongan" bila lowongan berstatus tayang (disetujui & ditayangkan).
+          <?php if (in_array($lowongan['status'], Lowongan::STATUS_TAYANG, true)): ?> /* Tampilkan tombol "Nonaktifkan lowongan" bila lowongan berstatus tayang (disetujui & ditayangkan). */
             <a class="btn btn-outline w-100 mb-8" href="<?= url('info-loker/' . $lowongan['kode_pratinjau']) ?>" target="_blank" rel="noopener">Lihat halaman info loker</a>
             <button class="btn btn-outline btn-outline-bad w-100" type="button" data-open="mNonDetail">Nonaktifkan lowongan</button>
           <?php endif; ?>
