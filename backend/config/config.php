@@ -1,5 +1,5 @@
 <?php
-// ===== BACKEND · KONFIGURASI · Aplikasi ==============================
+// ===== BACKEND · KONFIGURASI · APLIKASI ==============================
 // Nilai rahasia (kata sandi SMTP) sebaiknya diisi lewat variabel lingkungan
 // (getenv) atau langsung di file ini pada server, JANGAN dikirim lewat chat.
 
@@ -17,7 +17,7 @@ $konfigurasi = [
 
     'zona_waktu'    => 'Asia/Jakarta',
 
-    // --- Mode serverless (Vercel) ---
+    // --- Mode serverless (VERCEL) ---
     // Di Vercel folder proyek hanya-baca dan /tmp bisa hilang kapan saja. Maka sesi
     // login disimpan di database (SesiDb) dan setiap berkas unggahan dicerminkan ke
     // tabel berkas_tersimpan (PenyimpananBerkas). Terdeteksi otomatis dari variabel VERCEL.
