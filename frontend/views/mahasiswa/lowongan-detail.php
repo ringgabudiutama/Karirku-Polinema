@@ -35,13 +35,8 @@ $sisaKuota = max(0, (int) $lowongan['kuota'] - (int) $lowongan['terisi']);
     <div class="m-meta"><span class="m-tag"><?= hpIk('pin', 13, 2) ?><?= e($lowongan['lokasi']) ?></span><span class="m-tag"><?= e(hpJenis($lowongan['jenis_pekerjaan'])) ?></span><?php if ($lowongan['sistem_kerja']): ?><span class="m-tag"><?= e($lowongan['sistem_kerja']) ?></span><?php endif; ?></div>
     <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;padding-top:14px;border-top:1px solid #eef2f7;text-align:center">
       <div><div style="font-weight:800;font-size:14px"><?= e(hpGaji($lowongan['gaji'])) ?></div><div class="m-muted" style="font-size:11.5px;font-weight:600">Gaji / bln</div></div>
-<<<<<<< HEAD
-      <div style="border-left:1px solid #eef2f7;border-right:1px solid #eef2f7"><div style="font-weight:800;font-size:14px<?= $mendesakHp ? ';color:#b54708' : '' ?>"><?= e(preg_replace('/^Tutup /', '', $tenggatHp)) ?></div><div class="m-muted" style="font-size:11.5px;font-weight:600">Batas <?= e(tanggalIndo($lowongan['batas_lamaran'])) ?></div></div> /*true jika batas lamaran sudah lewat dari hari ini.*/
-      <div><div style="font-weight:800;font-size:14px"><?= $sisaKuota ?> dari <?= (int) $lowongan['kuota'] ?></div><div class="m-muted" style="font-size:11.5px;font-weight:600">Kuota tersisa</div></div> /*sisa kuota = kuota - terisi, minimal 0*/
-=======
       <div style="border-left:1px solid #eef2f7;border-right:1px solid #eef2f7"><div style="font-weight:800;font-size:14px<?= $mendesakHp ? ';color:#b54708' : '' ?>"><?= e(preg_replace('/^Tutup /', '', $tenggatHp)) ?></div><div class="m-muted" style="font-size:11.5px;font-weight:600">Batas <?= e(tanggalIndo($lowongan['batas_lamaran'])) ?></div></div> <?php /* true jika batas lamaran sudah lewat dari hari ini. */ ?>
       <div><div style="font-weight:800;font-size:14px"><?= $sisaKuota ?> dari <?= (int) $lowongan['kuota'] ?></div><div class="m-muted" style="font-size:11.5px;font-weight:600">Kuota tersisa</div></div> <?php /* sisa kuota = kuota - terisi, minimal 0 */ ?>
->>>>>>> b630b2f204d3183f5f8fd726b62934517fa7cafd
     </div>
   </div>
 
