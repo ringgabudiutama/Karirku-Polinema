@@ -7,6 +7,16 @@ PHP 8 native (pola MVC, tanpa framework) dan PostgreSQL.
 
 ## Struktur folder
 
+## Tim
+
+| Nama | Peran |
+| --- | --- |
+| Ringga Budi Utama | Front-end dan UI/UX |
+| Ubed | (Backend) |
+| Aqila | (UI UX) |
+| Atha | (Modul Perusahaan) |
+| Nafi | (Modul Mahasiswa) |
+
 | Folder | Bagian | Isi |
 | --- | --- | --- |
 | `frontend/views/` | Frontend | Halaman yang dilihat pengguna, dikelompokkan per peran: `publik`, `mahasiswa`, `perusahaan`, `admin`, `umum`, dan kerangka `layouts` |
