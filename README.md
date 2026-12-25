@@ -5,17 +5,17 @@ Proyek PBL Kelompok 3, kelas TI 2I, D-IV Teknik Informatika.
 
 PHP 8 native (pola MVC, tanpa framework) dan PostgreSQL.
 
-## Struktur folder
-
 ## Tim
 
 | Nama | Peran |
 | --- | --- |
 | Ringga Budi Utama | Front-end dan UI/UX |
-| Ubed | (Backend) |
-| Aqila | (UI UX) |
-| Atha | (Modul Perusahaan) |
-| Nafi | (Modul Mahasiswa) |
+| Ubed | Back-end |
+| Aqila | UI/UX |
+| Atha | Modul Perusahaan |
+| Nafi | Modul Mahasiswa |
+
+## Struktur folder
 
 | Folder | Bagian | Isi |
 | --- | --- | --- |
